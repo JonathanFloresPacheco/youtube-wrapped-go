@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My YouTube Wrapped 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #ffffff;
+            --accent-pink: #ff0055;
+            --accent-green: #00ff66;
+            --accent-blue: #00ccff;
+            --card-bg: #1a1a1a;
+            --card-hover: #252525;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1, h2 {
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin: 0.5em 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 800px;
+            padding: 20px;
+            margin-bottom: 50px;
+        }
+
+        /* HERO CARD */
+        .vibe-card {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 40px rgba(0, 204, 255, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .vibe-pre { font-size: 1.2rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 2px;}
+        .vibe-result { font-size: 3.5rem; margin: 10px 0; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .vibe-sub { font-size: 1rem; opacity: 0.8; }
+
+        /* LISTAS */
+        .top-list { list-style: none; padding: 0; }
+        
+        .top-item {
+            background-color: var(--card-bg);
+            margin-bottom: 12px;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+            border-left: 5px solid var(--accent-green);
+        }
+        .top-item:hover { transform: translateX(5px); background-color: var(--card-hover); }
+
+        .rank {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--accent-green);
+            margin-right: 20px;
+            min-width: 30px;
+        }
+
+        .info { flex-grow: 1; }
+        .info strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+        .info span { font-size: 0.85rem; color: #888; text-transform: uppercase; letter-spacing: 1px;}
+
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .stat-number { font-size: 2.5rem; color: var(--accent-pink); font-weight: bold; margin-bottom: 5px;}
+        .stat-label { font-size: 0.9rem; color: #aaa; text-transform: uppercase; }
+
+        /* TAGS CLOUD */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .tag {
+            background: #222;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid #333;
+            color: #ccc;
+        }
+        .tag.highlight { border-color: var(--accent-green); color: #fff; background: rgba(0,255,102,0.1); }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header style="text-align: center; margin: 50px 0;">
+            <h3 style="letter-spacing: 4px; margin-bottom: 0;">YOUTUBE WRAPPED</h3>
+            <h1 style="font-size: 4rem; margin-top: 0; color: transparent; -webkit-text-stroke: 2px white;">2025</h1>
+        </header>
+
+        <div class="vibe-card">
+            <div class="vibe-pre">Tu obsesión del año fue</div>
+            <div class="vibe-result" id="main-vibe">Cargando...</div>
+            <p class="vibe-sub" id="total-stats">Analizando datos...</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number" id="real-videos">0</div>
+                <div class="stat-label">Videos Reales</div>
+            </div>
+            <div class="stat-box" style="border-color: #333;">
+                <div class="stat-number" id="ads-count" style="color: #666;">0</div>
+                <div class="stat-label">Anuncios Vistos 🙄</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="hour-stat">--:--</div>
+                <div class="stat-label">Hora Mágica</div>
+            </div>
+        </div>
+
+        <br><br>
+
+        <h2 style="text-align: center;">🧠 Tus Temas Recurrentes</h2>
+        <div class="tags-container" id="topics-cloud">
+            </div>
+
+        <br>
+
+        <h2>🏆 Top Creadores</h2>
+        <ul id="top-channels" class="top-list"></ul>
+
+        <h2>💿 En Bucle (Top Videos)</h2>
+        <ul id="top-videos" class="top-list"></ul>
+
+    </div>
+
+    <script>
+        async function loadWrapped() {
+            try {
+                // Asegúrate de que tu JSON se llame 'wrapped.json'
+                const response = await fetch('wrapped.json');
+                const data = await response.json();
+
+                // --- 1. DATOS GENERALES ---
+                const realVideos = data.total - data.ads_count;
+                document.getElementById('real-videos').textContent = realVideos.toLocaleString();
+                document.getElementById('ads-count').textContent = data.ads_count.toLocaleString();
+                document.getElementById('total-stats').textContent = `De un total de ${data.total.toLocaleString()} registros procesados`;
+
+                // --- 2. VIBE PRINCIPAL (Palabra más usada) ---
+                if (data.top_topics && data.top_topics.length > 0) {
+                    // Tomamos la palabra #1 y la ponemos en mayúsculas
+                    document.getElementById('main-vibe').textContent = data.top_topics[0].Key.toUpperCase();
+                } else {
+                    document.getElementById('main-vibe').textContent = "MISTERIOSO";
+                }
+
+                // --- 3. NUBE DE TEMAS ---
+                const cloudContainer = document.getElementById('topics-cloud');
+                if (data.top_topics) {
+                    data.top_topics.slice(0, 15).forEach((item, i) => {
+                        const span = document.createElement('span');
+                        span.className = i < 3 ? 'tag highlight' : 'tag'; // Resaltar los top 3
+                        span.textContent = `#${item.Key} (${item.Value})`;
+                        cloudContainer.appendChild(span);
+                    });
+                }
+
+                // --- 4. TOP CANALES ---
+                const channelsList = document.getElementById('top-channels');
+                data.top_channels.slice(0, 5).forEach((item, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'top-item';
+                    li.innerHTML = `
+                        <div class="rank">#${index + 1}</div>
+                        <div class="info">
+                            <strong>${item.Key}</strong>
+                            <span>${item.Value} views</span>
+                        </div>
+                    `;
+                    channelsList.appendChild(li);
+                });
+
+                // --- 5. TOP VIDEOS ---
+                const videosList = document.getElementById('top-videos');
+                data.top_videos.slice(0, 5).forEach((item, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'top-item';
+                    li.style.borderLeftColor = 'var(--accent-pink)';
+                    li.innerHTML = `
+                        <div class="rank" style="color: var(--accent-pink)">#${index + 1}</div>
+                        <div class="info">
+                            <strong>${item.Key}</strong>
+                            <span>${item.Value} plays</span>
+                        </div>
+                    `;
+                    videosList.appendChild(li);
+                });
+
+                // --- 6. HORA MÁGICA ---
+                let maxHour = 0;
+                let maxVal = 0;
+                for (const [hour, val] of Object.entries(data.hourly_activity)) {
+                    if (val > maxVal) {
+                        maxVal = val;
+                        maxHour = hour;
+                    }
+                }
+                document.getElementById('hour-stat').textContent = `${maxHour}:00`;
+
+            } catch (error) {
+                console.error("Error cargando el JSON:", error);
+                document.getElementById('main-vibe').textContent = "Error al cargar";
+                document.getElementById('total-stats').textContent = "Abre esto con Live Server o 'python -m http.server'";
+            }
+        }
+
+        loadWrapped();
+    </script>
+</body>
+</html>

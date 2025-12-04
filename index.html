@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My YouTube Wrapped 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000;
+            --text: #fff;
+            --color-1: #FF0055; /* Pink */
+            --color-2: #00FF66; /* Green */
+            --color-3: #7000FF; /* Purple */
+            --color-4: #00CCFF; /* Cyan */
+            --font-main: 'Inter', sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            overflow: hidden; /* No scroll, es una app de slides */
+            height: 100vh;
+            width: 100vw;
+            user-select: none;
+        }
+
+        /* --- FONDO ANIMADO --- */
+        .background-fx {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #222, #000);
+            z-index: -2;
+        }
+        .blob {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: var(--color-3);
+            filter: blur(80px);
+            opacity: 0.4;
+            border-radius: 50%;
+            z-index: -1;
+            animation: moveBlob 20s infinite alternate;
+        }
+        .blob:nth-child(2) {
+            background: var(--color-1);
+            right: -100px; bottom: -100px;
+            animation-delay: -5s;
+        }
+
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, -50px) scale(1.2); }
+        }
+
+        /* --- PROGRESS BARS --- */
+        .progress-container {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+            z-index: 100;
+        }
+        .progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #fff;
+            transition: width 0.1s linear;
+        }
+        .progress-bar.completed .progress-fill { width: 100%; }
+        .progress-bar.active .progress-fill { 
+            width: 100%; 
+            transition: width 5s linear; /* 5 segundos por slide */
+        }
+
+        /* --- SLIDES --- */
+        .slide {
+            height: 100vh;
+            width: 100vw;
+            display: none; /* Ocultos por defecto */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- TYPOGRAPHY & ANIMATIONS --- */
+        h1 {
+            font-size: 4rem;
+            line-height: 0.9;
+            font-weight: 900;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+        }
+        
+        .huge-text {
+            font-size: 6rem;
+            background: linear-gradient(to right, var(--color-2), var(--color-4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        /* Animations */
+        .anim-up { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(50px); }
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- LAYOUTS ESPECIFICOS --- */
+        
+        /* Listas (Top Channels/Videos) */
+        .ranking-list {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            max-width: 500px;
+            text-align: left;
+        }
+        .ranking-item {
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 10px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            backdrop-filter: blur(10px);
+        }
+        .rank-num {
+            font-size: 1.5rem;
+            color: var(--color-2);
+            margin-right: 15px;
+            width: 30px;
+        }
+        .rank-name { flex-grow: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .rank-val { font-size: 0.8rem; opacity: 0.6; margin-left: 10px; }
+
+        /* Cloud Tag */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .tag {
+            font-size: 1.5rem;
+            font-weight: 800;
+            padding: 10px 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            color: var(--color-4);
+        }
+        .tag.big { font-size: 3rem; color: var(--color-1); border-color: var(--color-1); }
+
+        /* Stat Grid */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+        .stat-box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 20px;
+        }
+        .stat-val { font-size: 3rem; font-weight: 900; color: var(--color-3); }
+
+        /* Navigation Areas */
+        .nav-area {
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 30%;
+            z-index: 50;
+        }
+        .nav-left { left: 0; }
+        .nav-right { right: 0; }
+
+        /* Glitch Effect para los anuncios */
+        .glitch {
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+        }
+        .glitch::before {
+            left: 2px; text-shadow: -1px 0 red; clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px; text-shadow: -1px 0 blue; clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 30px, 0); }
+            20% { clip: rect(80px, 9999px, 100px, 0); }
+            100% { clip: rect(5px, 9999px, 60px, 0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-fx">
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+
+    <div class="progress-container" id="progress-container"></div>
+
+    <div class="nav-area nav-left" onclick="prevSlide()"></div>
+    <div class="nav-area nav-right" onclick="nextSlide()"></div>
+
+    <div id="slides-wrapper">
+
+        <div class="slide active" id="slide-0">
+            <div class="subtitle anim-up">Bienvenido a tu</div>
+            <h1 class="anim-up delay-1" style="font-size: 5rem;">YOUTUBE<br>WRAPPED<br><span style="color:var(--color-1)">2025</span></h1>
+            <p class="anim-up delay-2">El año en que viviste en internet.</p>
+        </div>
+
+        <div class="slide" id="slide-1">
+            <div class="subtitle anim-up">La cruda realidad</div>
+            <div class="stat-grid anim-up delay-1">
+                <div class="stat-box">
+                    <div class="stat-val" id="total-val">0</div>
+                    <div>Videos Vistos</div>
+                </div>
+                <div class="stat-box" style="border: 1px solid red;">
+                    <div class="stat-val glitch" id="ads-val" data-text="0" style="color:red">0</div>
+                    <div>Anuncios 🙄</div>
+                </div>
+            </div>
+            <p class="anim-up delay-2" style="margin-top:30px; opacity:0.6">Sí, el algoritmo te ama.</p>
+        </div>
+
+        <div class="slide" id="slide-2">
+            <div class="subtitle anim-up">Tu cerebro estaba en...</div>
+            <h1 class="anim-up delay-1" id="top-keyword" style="color: var(--color-2)">...</h1>
+            <div class="tag-cloud anim-up delay-2" id="keyword-cloud" style="margin-top: 30px;">
+                </div>
+        </div>
+
+        <div class="slide" id="slide-3">
+            <div class="subtitle anim-up">Tus Patronos</div>
+            <h1 class="anim-up">TOP CREADORES</h1>
+            <ul class="ranking-list anim-up delay-1" id="channel-list">
+                </ul>
+        </div>
+
+        <div class="slide" id="slide-4">
+            <div class="subtitle anim-up">En Bucle Eterno</div>
+            <h1 class="anim-up">TOP CANCIONES</h1>
+            <ul class="ranking-list anim-up delay-1" id="video-list">
+                </ul>
+        </div>
+
+        <div class="slide" id="slide-5">
+            <div class="subtitle anim-up">Eres una criatura de la...</div>
+            <div class="huge-text anim-up delay-1" id="magic-hour">00:00</div>
+            <h2 class="anim-up delay-2">HORAS</h2>
+            <p class="anim-up delay-3">Tu hora pico de productividad (o procrastinación).</p>
+        </div>
+
+        <div class="slide" id="slide-6">
+            <h1 class="anim-up">ESO FUE<br>TU 2025</h1>
+            <div class="subtitle anim-up delay-1" style="margin-top:20px;">Youtube Wrapped</div>
+            <div style="margin-top: 50px; font-size: 3rem;" class="anim-up delay-2">😎 🤘 💻</div>
+        </div>
+
+    </div>
+
+    <script>
+        // CONFIGURACIÓN
+        const SLIDE_DURATION = 5000; // 5 segundos por slide
+        let currentSlide = 0;
+        let slides = document.querySelectorAll('.slide');
+        let timer;
+        let jsonData = null;
+
+        // INICIAR
+        async function init() {
+            try {
+                const response = await fetch('wrapped.json');
+                jsonData = await response.json();
+                populateData(jsonData);
+                createProgressBars();
+                startSlideShow();
+            } catch (e) {
+                console.error("Error cargando JSON:", e);
+                document.querySelector('h1').innerText = "Falta wrapped.json";
+            }
+        }
+
+        // LLENAR DATOS
+        function populateData(data) {
+            // Stats
+            document.getElementById('total-val').innerText = (data.total - data.ads_count).toLocaleString();
+            document.getElementById('ads-val').innerText = data.ads_count.toLocaleString();
+            document.getElementById('ads-val').setAttribute('data-text', data.ads_count.toLocaleString());
+
+            // Keywords
+            if(data.top_topics.length > 0) {
+                document.getElementById('top-keyword').innerText = data.top_topics[0].Key.toUpperCase();
+                const cloud = document.getElementById('keyword-cloud');
+                data.top_topics.slice(1, 10).forEach(t => {
+                    cloud.innerHTML += `<div class="tag">#${t.Key}</div>`;
+                });
+            }
+
+            // Channels
+            const cList = document.getElementById('channel-list');
+            data.top_channels.slice(0, 5).forEach((c, i) => {
+                cList.innerHTML += `
+                <li class="ranking-item">
+                    <div class="rank-num">#${i+1}</div>
+                    <div class="rank-name">${c.Key}</div>
+                    <div class="rank-val">${c.Value}</div>
+                </li>`;
+            });
+
+            // Videos
+            const vList = document.getElementById('video-list');
+            data.top_videos.slice(0, 5).forEach((v, i) => {
+                vList.innerHTML += `
+                <li class="ranking-item">
+                    <div class="rank-num">#${i+1}</div>
+                    <div class="rank-name">${v.Key}</div>
+                    <div class="rank-val">${v.Value}</div>
+                </li>`;
+            });
+
+            // Hour
+            let maxHour = 0, maxVal = 0;
+            for(const [h, v] of Object.entries(data.hourly_activity)) {
+                if(v > maxVal) { maxVal = v; maxHour = h; }
+            }
+            document.getElementById('magic-hour').innerText = `${maxHour}:00`;
+        }
+
+        // PROGRESS BARS UI
+        function createProgressBars() {
+            const container = document.getElementById('progress-container');
+            slides.forEach((_, i) => {
+                container.innerHTML += `
+                <div class="progress-bar" id="bar-${i}">
+                    <div class="progress-fill"></div>
+                </div>`;
+            });
+        }
+
+        // SLIDE LOGIC
+        function showSlide(index) {
+            // Reset classes
+            slides.forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.progress-bar').forEach(b => {
+                b.classList.remove('active', 'completed');
+                b.querySelector('.progress-fill').style.width = '0%';
+                b.querySelector('.progress-fill').style.transition = 'none';
+            });
+
+            // Set Completed Bars (Previous ones)
+            for(let i=0; i < index; i++) {
+                document.getElementById(`bar-${i}`).classList.add('completed');
+                document.getElementById(`bar-${i}`).querySelector('.progress-fill').style.width = '100%';
+            }
+
+            // Set Active Slide
+            slides[index].classList.add('active');
+            
+            // Animate Current Bar
+            const currentBar = document.getElementById(`bar-${index}`);
+            currentBar.classList.add('active');
+            
+            // Forzar reflow para reiniciar animación CSS
+            void currentBar.offsetWidth; 
+            currentBar.querySelector('.progress-fill').style.transition = `width ${SLIDE_DURATION}ms linear`;
+            setTimeout(() => {
+                currentBar.querySelector('.progress-fill').style.width = '100%';
+            }, 10);
+
+            // Timer for next
+            clearTimeout(timer);
+            timer = setTimeout(nextSlide, SLIDE_DURATION);
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            } else {
+                // Fin del show
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        }
+
+        function startSlideShow() {
+            showSlide(0);
+        }
+
+        // Arrancar
+        init();
+
+    </script>
+</body>
+</html>

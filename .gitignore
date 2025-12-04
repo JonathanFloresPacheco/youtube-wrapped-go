@@ -1,0 +1,17 @@
+# --- Datos Privados (NUNCA SUBIR) ---
+watch-history.html
+search-history.html
+wrapped.json
+wrapped-report.txt
+wrapped-report-real.txt
+wrapped-report-final.txt
+
+# --- Archivos de Sistema/IDE ---
+.DS_Store
+.vscode/
+.idea/
+
+# --- Binarios de Go (No subir el ejecutable) ---
+main
+*.exe
+*.test
